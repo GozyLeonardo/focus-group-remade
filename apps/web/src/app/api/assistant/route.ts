@@ -28,12 +28,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { message?: string; history?: ChatMessage[] };
+  let body: { message?: string; history?: ChatMessage[]; name?: string };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
+
+  const visitorName = typeof body.name === "string" && body.name.trim().length > 0 && body.name.trim().length < 120 ? body.name.trim() : undefined;
 
   const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) {
@@ -56,7 +58,7 @@ export async function POST(req: NextRequest) {
     : [];
 
   try {
-    const reply = await generateAssistantReply(message, history);
+    const reply = await generateAssistantReply(message, history, visitorName);
     return NextResponse.json({ reply });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Assistant error.";

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Shell } from "@/components/site/Shell";
 import { PageHero } from "@/components/site/PageParts";
 import { Section, SiteContainer } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/Typography";
 import { StandardCard } from "@/components/ui/Cards";
-import { EnquiryIntents } from "@/components/site/EnquiryIntents";
+import { ContactForm } from "@/components/site/ContactForm";
 import { company } from "@/data/content";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,13 +30,11 @@ export default function ContactPage() {
             <div className="col-span-4 md:col-span-8 lg:col-span-7">
               <SectionHeader
                 eyebrow="Enquiry"
-                title="Choose the right route"
-                description="Different enquiries reach different teams. Selecting the right one gets you a faster, more useful answer."
+                title="Tell us about your requirement"
+                description="Complete the form and your enquiry is routed to the team responsible. We respond within one business day."
               />
               <div className="mt-8">
-                <Suspense fallback={<div className="h-64" />}>
-                  <EnquiryIntents emailFallback={company.email} />
-                </Suspense>
+                <ContactForm />
               </div>
             </div>
 

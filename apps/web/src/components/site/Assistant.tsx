@@ -1,15 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MessageSquare, X, Send, Sparkles } from "lucide-react";
+import { Bot, X, Send, Sparkles } from "lucide-react";
 
 type Msg = { role: "user" | "model"; text: string };
 
-const WELCOME =
-  "Hello — I'm the Focus Group assistant. Ask me about what we do, our businesses, or how to get in touch.";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Assistant() {
   const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [captured, setCaptured] = useState(false);
+  const [captureError, setCaptureError] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -23,7 +26,23 @@ export function Assistant() {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [messages, busy]);
+  }, [messages, busy, captured]);
+
+  const startConversation = () => {
+    const n = name.trim();
+    const e = email.trim().toLowerCase();
+    if (n.length < 2) {
+      setCaptureError("Please enter your name.");
+      return;
+    }
+    if (!EMAIL_RE.test(e)) {
+      setCaptureError("Please enter a valid email address.");
+      return;
+    }
+    setCaptureError("");
+    setCaptured(true);
+    setMessages([{ role: "model", text: `Hello, ${n.split(" ")[0]}. How can I help you today?` }]);
+  };
 
   const send = useCallback(async () => {
     const text = input.trim();
@@ -40,6 +59,7 @@ export function Assistant() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
+          name,
           history: messages.slice(-10).map((m) => ({ role: m.role, text: m.text })),
         }),
       });
@@ -54,7 +74,7 @@ export function Assistant() {
     } finally {
       setBusy(false);
     }
-  }, [input, messages, busy]);
+  }, [input, messages, busy, name]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -86,60 +106,96 @@ export function Assistant() {
             </button>
           </div>
 
-          <div ref={scrollRef} className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto p-4">
-            <div className="w-fit max-w-[85%] rounded-xl rounded-tl-sm bg-light px-3 py-2 t-body-sm text-slate">
-              {WELCOME}
-            </div>
-            {messages.map((m, i) => (
-              <div
-                key={i}
-                className={`w-fit max-w-[85%] rounded-xl px-3 py-2 t-body-sm ${
-                  m.role === "user"
-                    ? "self-end rounded-tr-sm bg-teal text-white"
-                    : "self-start rounded-tl-sm bg-light text-slate"
-                }`}
-              >
-                {m.text}
+          {captured ? (
+            <>
+              <div ref={scrollRef} className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto p-4">
+                {messages.map((m, i) => (
+                  <div
+                    key={i}
+                    className={`w-fit max-w-[85%] rounded-xl px-3 py-2 t-body-sm ${
+                      m.role === "user"
+                        ? "self-end rounded-tr-sm bg-teal text-white"
+                        : "self-start rounded-tl-sm bg-light text-slate"
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+                {busy && (
+                  <div className="w-fit rounded-xl rounded-tl-sm bg-light px-3 py-2 t-body-sm text-slate">
+                    Thinking…
+                  </div>
+                )}
+                {error && (
+                  <div className="w-full rounded-xl bg-red-50 px-3 py-2 t-body-sm text-red-700">
+                    {error}
+                  </div>
+                )}
               </div>
-            ))}
-            {busy && (
-              <div className="w-fit rounded-xl rounded-tl-sm bg-light px-3 py-2 t-body-sm text-slate">
-                Thinking…
-              </div>
-            )}
-            {error && (
-              <div className="w-full rounded-xl bg-red-50 px-3 py-2 t-body-sm text-red-700">
-                {error}
-              </div>
-            )}
-          </div>
 
-          <form
-            className="flex items-center gap-2 border-t border-divider p-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void send();
-            }}
-          >
-            <input
-              ref={inputRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={onKeyDown}
-              placeholder="Ask about Focus Group…"
-              aria-label="Message"
-              maxLength={2000}
-              className="min-w-0 flex-1 rounded-lg border border-divider px-3 py-2 t-body-sm text-navy placeholder:text-slate focus:border-teal focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={busy || !input.trim()}
-              aria-label="Send message"
-              className="rounded-lg bg-teal p-2 text-white transition-colors hover:bg-teal/90 disabled:opacity-40"
-            >
-              <Send size={16} strokeWidth={1.7} aria-hidden="true" />
-            </button>
-          </form>
+              <form
+                className="flex items-center gap-2 border-t border-divider p-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void send();
+                }}
+              >
+                <input
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={onKeyDown}
+                  placeholder="Ask about Focus Group…"
+                  aria-label="Message"
+                  maxLength={2000}
+                  className="min-w-0 flex-1 rounded-lg border border-divider px-3 py-2 t-body-sm text-navy placeholder:text-slate focus:border-teal focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  aria-label="Send message"
+                  className="rounded-lg bg-teal p-2 text-white transition-colors hover:bg-teal/90 disabled:opacity-40"
+                >
+                  <Send size={16} strokeWidth={1.7} aria-hidden="true" />
+                </button>
+              </form>
+            </>
+          ) : (
+            <div className="flex flex-col gap-3 p-5">
+              <div>
+                <label htmlFor="as-name" className="t-meta text-slate">Name <span className="text-red-600">*</span></label>
+                <input
+                  id="as-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="mt-1 w-full rounded-lg border border-divider px-3 py-2 t-body-sm text-navy placeholder:text-slate focus:border-teal focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="as-email" className="t-meta text-slate">Email <span className="text-red-600">*</span></label>
+                <input
+                  id="as-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="mt-1 w-full rounded-lg border border-divider px-3 py-2 t-body-sm text-navy placeholder:text-slate focus:border-teal focus:outline-none"
+                />
+              </div>
+              {captureError && <p className="t-body-sm text-red-700" role="alert">{captureError}</p>}
+              <button
+                type="button"
+                onClick={startConversation}
+                className="mt-1 w-full rounded-lg bg-teal px-4 py-2.5 t-body-sm font-semibold text-white transition-colors hover:bg-teal/90"
+              >
+                Start conversation
+              </button>
+              <p className="t-meta text-slate">
+                We use your name to personalise the chat and your email only if we need to follow up.
+              </p>
+            </div>
+          )}
 
           <p className="px-4 pb-3 t-meta text-slate">
             This assistant answers from Focus Group&rsquo;s published information and cannot
@@ -152,12 +208,12 @@ export function Assistant() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close assistant" : "Open assistant"}
-        className="fixed bottom-6 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-deep text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+        className="fixed bottom-6 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal to-emerald-600 text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
       >
         {open ? (
           <X size={22} strokeWidth={1.7} aria-hidden="true" />
         ) : (
-          <MessageSquare size={22} strokeWidth={1.7} aria-hidden="true" />
+          <Bot size={24} strokeWidth={1.7} aria-hidden="true" />
         )}
       </button>
     </>

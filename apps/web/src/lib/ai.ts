@@ -125,14 +125,19 @@ export type ChatMessage = { role: "user" | "model"; text: string };
 export async function generateAssistantReply(
   userMessage: string,
   history: ChatMessage[],
+  visitorName?: string,
 ): Promise<string> {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     throw new Error("Assistant is not configured (missing GROQ_API_KEY).");
   }
 
+  const system = visitorName
+    ? `${SYSTEM_PROMPT}\n\nThe visitor's name is ${visitorName}. Greet them by name and use it naturally and sparingly, not in every sentence.`
+    : SYSTEM_PROMPT;
+
   const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: system },
     ...history.map((m) => ({
       role: m.role === "user" ? "user" : "assistant",
       content: m.text,

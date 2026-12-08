@@ -42,7 +42,7 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 bg-white transition-[height,border-color] ${
+        className={`fixed top-8 inset-x-0 z-50 bg-white transition-[height,border-color] ${
           scrolled ? "h-[76px] border-b border-divider" : "h-[88px] border-b border-transparent"
         }`}
         style={{ transitionDuration: "220ms", transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}

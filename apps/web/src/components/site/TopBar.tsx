@@ -21,8 +21,8 @@ export function TopBar() {
   }, []);
 
   return (
-    <div className="bg-deep text-white">
-      <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5 text-[11.5px]">
+    <div className="sticky top-0 z-50 bg-deep text-white">
+      <div className="container-x flex h-8 items-center justify-between gap-x-6 overflow-hidden whitespace-nowrap text-[11.5px]">
         <span className="hidden text-white/70 sm:inline">
           Enterprise ICT · ISO 9001:2015 · Lagos / FCT / Rivers
         </span>
