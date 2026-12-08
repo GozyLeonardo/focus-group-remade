@@ -63,10 +63,13 @@ export function SiteFooter() {
           {COLUMNS.map((col) => (
             <div key={col.title} className="col-span-2 md:col-span-4 lg:col-span-3">
               <p className="t-eyebrow text-white/95 mb-4">{col.title}</p>
-              <ul className="flex flex-col gap-3 t-body-sm">
+              <ul className="flex flex-col gap-1 t-body-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="text-white/95 hover:text-white hover:underline underline-offset-4 transition-colors">
+                    <a
+                      href={l.href}
+                      className="flex min-h-[40px] items-center text-white/95 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
                       {l.label}
                     </a>
                   </li>
