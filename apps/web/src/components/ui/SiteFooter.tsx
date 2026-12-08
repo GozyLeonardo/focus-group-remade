@@ -43,10 +43,12 @@ export function SiteFooter() {
       style={{
         // Radial field built from the three logo colours: green (logo mark),
         // indigo (#29166e, logo lettering) and red (#da251d, logo mark).
-        // Green is deepened to #3f7d22 where footer text sits so white keeps
-        // better than 4.5:1 contrast; the pure logo green stays as the accent.
+        // Each hue is darkened only as far as needed for white text to clear
+        // 4.5:1 across the whole footer; the pure logo green #5bb531 is kept
+        // as the hairline and as the site accent.
         backgroundImage:
-          "radial-gradient(135% 145% at 8% 100%, #5bb531 0%, #3f7d22 13%, #1c3a26 28%, #29166e 50%, #1a1140 67%, #8e2018 86%, #da251d 100%)",
+          "radial-gradient(135% 145% at 8% 100%, #2f6b1e 0%, #26541c 16%, #1b3a22 30%, #29166e 52%, #1a1140 68%, #8e2018 86%, #da251d 100%)",
+        borderTop: "2px solid #5bb531",
       }}
     >
       <div className="container-x py-16">
