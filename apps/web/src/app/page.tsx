@@ -5,6 +5,7 @@ import { SiteContainer } from "@/components/ui/Layout";
 import { Eyebrow, DisplayHeading } from "@/components/ui/Typography";
 import { PrimaryButton } from "@/components/ui/Buttons";
 import { RevealOnScroll } from "@/components/ui/Motion";
+import { Marquee } from "@/components/site/Marquee";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -42,6 +43,8 @@ export default function Home() {
           </RevealOnScroll>
         </SiteContainer>
       </section>
+
+      <Marquee />
 
       <section className="bg-white py-16">
         <SiteContainer>

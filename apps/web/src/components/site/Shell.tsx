@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
+import { TopBar } from "@/components/site/TopBar";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
+      <TopBar />
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />

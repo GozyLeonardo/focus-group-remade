@@ -434,3 +434,12 @@ body {
     clip-path: none !important;
   }
 }
+
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
