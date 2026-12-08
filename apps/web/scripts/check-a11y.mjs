@@ -3,61 +3,57 @@ const BASE = "https://focus-group-remade.vercel.app";
 const b = await chromium.launch();
 const out = {};
 
-for (const w of [320, 390]) {
+for (const w of [320, 390, 768]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 850 } });
   const p = await ctx.newPage();
   await p.goto(BASE + "/", { waitUntil: "networkidle", timeout: 60000 });
 
-  out[`footer-${w}`] = await p.evaluate(() => {
-    const links = Array.from(document.querySelectorAll("footer a"));
-    const small = links
-      .map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 22), h: Math.round(r.height), w: Math.round(r.width) }; })
-      .filter((x) => x.h > 0 && x.h < 40);
-    return { total: links.length, under40: small };
+  const toggle = p.locator('button[aria-label*="menu" i]').first();
+  const visible = (await toggle.count()) ? await toggle.isVisible() : false;
+  if (!visible) { out[`menu-${w}`] = "no visible toggle (desktop nav)"; await ctx.close(); continue; }
+
+  const state = async () => p.evaluate(() => {
+    const t = document.querySelector('button[aria-controls="mobile-navigation"]');
+    const panel = document.getElementById("mobile-navigation");
+    return {
+      expanded: t?.getAttribute("aria-expanded"),
+      bodyOverflow: getComputedStyle(document.body).overflow,
+      inert: panel?.hasAttribute("inert") ?? null,
+      focus: document.activeElement?.textContent?.trim().slice(0, 20) || document.activeElement?.tagName,
+    };
   });
 
-  // skip link: first Tab should reveal it
-  await p.keyboard.press("Tab");
-  out[`skip-${w}`] = await p.evaluate(() => {
-    const el = document.activeElement;
-    const r = el.getBoundingClientRect();
-    return { text: el.textContent.trim().slice(0, 24), w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 4 && r.height > 4 };
-  });
+  const before = await state();
+  await toggle.click();
+  await p.waitForTimeout(400);
+  const openState = await state();
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(400);
+  const afterEsc = await state();
 
-  // mobile menu round trip
-  const btn = p.locator('button[aria-label*="menu" i]').first();
-  if (await btn.count() && await btn.isVisible()) {
-    await btn.click();
-    await p.waitForTimeout(350);
-    const open = await p.evaluate(() => {
-      const nav = document.querySelector('nav[aria-label*="mobile" i]') || document.querySelector('[role="dialog"]');
-      return nav ? nav.getBoundingClientRect().height > 40 : false;
-    });
-    await p.keyboard.press("Escape");
-    await p.waitForTimeout(350);
-    const closed = await p.evaluate(() => {
-      const nav = document.querySelector('nav[aria-label*="mobile" i]') || document.querySelector('[role="dialog"]');
-      return nav ? nav.getBoundingClientRect().height < 10 : true;
-    });
-    const scrollOk = await p.evaluate(() => getComputedStyle(document.body).overflow !== "hidden");
-    out[`menu-${w}`] = { open, closed, scrollOk };
-  }
+  const reopen = () => toggle.click();
+  await reopen();
+  await p.waitForTimeout(300);
+  const openState2 = await state();
+  await toggle.click();
+  await p.waitForTimeout(300);
+  const afterToggle = await state();
+
+  out[`menu-${w}`] = { before, openState, afterEsc, openState2, afterToggle };
   await ctx.close();
 }
 
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const p = await ctx.newPage();
 await p.goto(BASE + "/", { waitUntil: "networkidle", timeout: 60000 });
-out.assistant = await (async () => {
-  const bot = p.locator('button[aria-label*="assistant" i], button[aria-label*="chat" i]').first();
-  if (!(await bot.count())) return "no button";
-  await bot.click();
-  await p.waitForTimeout(500);
-  const vis = await p.evaluate(() => {
-    const d = document.querySelector('[role="dialog"]');
-    return d ? d.getBoundingClientRect().height > 100 : false;
-  });
-  return { opened: vis };
-})();
+const bot = p.locator('button[aria-label*="assistant" i]').first();
+await bot.click();
+await p.waitForTimeout(500);
+const opened = await p.evaluate(() => !!document.querySelector('[role="dialog"][aria-label*="assistant" i]'));
+await p.keyboard.press("Escape");
+await p.waitForTimeout(400);
+const closed = await p.evaluate(() => !document.querySelector('[role="dialog"][aria-label*="assistant" i]'));
+const focusBack = await p.evaluate(() => document.activeElement?.getAttribute("aria-label"));
+out.assistant = { opened, closedOnEscape: closed, focusReturnedTo: focusBack };
 await b.close();
 console.log(JSON.stringify(out, null, 1));

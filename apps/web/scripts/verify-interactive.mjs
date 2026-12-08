@@ -77,8 +77,11 @@ for (const vp of viewports) {
         for (const el of document.querySelectorAll("h1,h2,h3,h4,p,a,button,li,span")) {
           if (!el.textContent?.trim()) continue;
           const r = el.getBoundingClientRect();
-          if (r.width === 0 || r.height === 0) continue;
+          if (r.width === 0 || r.height === 0 || r.width < 3 || r.height < 3) continue;
           const cs = getComputedStyle(el);
+          if (el.classList.contains("sr-only")) continue;
+          if (el.closest('[aria-hidden="true"], [inert]')) continue;
+          if (cs.pointerEvents === "none") continue;
           if (cs.overflow === "hidden" && el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== "ellipsis") {
             clippedEls.push({ tag: el.tagName.toLowerCase(), text: el.textContent.trim().slice(0, 40) });
           }
@@ -86,7 +89,11 @@ for (const vp of viewports) {
         const small = [];
         for (const el of document.querySelectorAll("a,button")) {
           const r = el.getBoundingClientRect();
-          if (r.width === 0 || r.height === 0) continue;
+          if (r.width === 0 || r.height === 0 || r.width < 3 || r.height < 3) continue;
+          if (el.classList.contains("sr-only")) continue;
+          const cs = getComputedStyle(el);
+          if (cs.pointerEvents === "none" || cs.visibility === "hidden") continue;
+          if (el.closest('[aria-hidden="true"], [inert]')) continue;
           if (r.height < 24 || r.width < 24) small.push({ tag: el.tagName.toLowerCase(), text: (el.textContent || "").trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) });
         }
         const imgs = Array.from(document.images).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src);
@@ -113,33 +120,34 @@ for (const vp of viewports) {
     await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForTimeout(400);
 
-    // mobile menu
-    const menuBtn = page.locator('button[aria-label*="menu" i], button[aria-label*="navigation" i], [data-menu-toggle]').first();
-    if (await menuBtn.count()) {
+    // mobile menu (only exists below lg)
+    const menuBtn = page.locator('button[aria-controls="mobile-navigation"]').first();
+    if ((await menuBtn.count()) && (await menuBtn.isVisible())) {
       await menuBtn.click({ timeout: 5000 }).catch(() => {});
-      await page.waitForTimeout(300);
-      const dialogVisible = await page.locator('[role="dialog"], nav[aria-label*="mobile" i], [data-mobile-menu]').first().isVisible().catch(() => false);
-      if (!dialogVisible) untrapped.push(`${vp.name} menu did not open`);
-      const closeBtn = page.locator('button[aria-label*="close" i]').first();
-      if (await closeBtn.count()) await closeBtn.click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(350);
+      const expanded = await menuBtn.getAttribute("aria-expanded");
+      if (expanded !== "true") untrapped.push(`${vp.name} menu did not open`);
       await page.keyboard.press("Escape").catch(() => {});
-      await page.waitForTimeout(200);
-      const bodyScroll = await page.evaluate(() => getComputedStyle(document.body).overflow);
-      if (bodyScroll === "hidden") untrapped.push(`${vp.name} body scroll still locked after menu close`);
-    } else {
-      untrapped.push(`${vp.name} no menu button found`);
+      await page.waitForTimeout(300);
+      const state = await page.evaluate(() => ({
+        expanded: document.querySelector('button[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded"),
+        overflow: getComputedStyle(document.body).overflow,
+      }));
+      if (state.expanded !== "false") untrapped.push(`${vp.name} menu did not close on Escape`);
+      if (state.overflow === "hidden") untrapped.push(`${vp.name} body scroll still locked after menu close`);
     }
 
     // assistant
-    const bot = page.locator('button[aria-label*="assistant" i], button[aria-label*="chat" i]').first();
+    const bot = page.locator('button[aria-label*="assistant" i]').first();
     if (await bot.count()) {
       await bot.click({ timeout: 5000 }).catch(() => {});
-      await page.waitForTimeout(500);
-      const panel = await page.locator('[role="dialog"], [aria-live="polite"]').first().isVisible().catch(() => false);
+      await page.waitForTimeout(450);
+      const panel = await page.locator('[role="dialog"][aria-label*="assistant" i]').first().isVisible().catch(() => false);
       if (!panel) untrapped.push(`${vp.name} assistant did not open`);
-      const closeA = page.locator('button[aria-label*="close" i]').first();
-      if (await closeA.count()) await closeA.click({ timeout: 5000 }).catch(() => {});
       await page.keyboard.press("Escape").catch(() => {});
+      await page.waitForTimeout(300);
+      const stillOpen = await page.locator('[role="dialog"][aria-label*="assistant" i]').first().isVisible().catch(() => false);
+      if (stillOpen) untrapped.push(`${vp.name} assistant did not close on Escape`);
     } else {
       untrapped.push(`${vp.name} no assistant button found`);
     }
