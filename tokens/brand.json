@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "source": "Master Build Specification §3 — fixed corporate palette from the supplied presentation",
   "color": {
-    "navy":        { "hex": "#0B2A5B", "role": "Primary corporate identity / authority" },
-    "teal":        { "hex": "#22B5C7", "role": "Actions, important connections, interactive elements" },
-    "paleBlue":    { "hex": "#9CC9E6", "role": "Secondary visual emphasis" },
+    "navy":        { "hex": "#1E5C3A", "role": "Primary corporate identity / authority — deep green" },
+    "teal":        { "hex": "#5BB531", "role": "Actions, important connections, interactive elements — logo green" },
+    "paleBlue":    { "hex": "#D6EEC6", "role": "Secondary visual emphasis — light green" },
     "slate":       { "hex": "#5A6B8C", "role": "Secondary information / muted text" },
-    "deepNavy":    { "hex": "#0B1830", "role": "Cinematic dark sections" },
+    "deepNavy":    { "hex": "#0E2117", "role": "Cinematic dark sections — near-black green" },
     "light":       { "hex": "#F4F6FA", "role": "Light background sections" },
     "white":       { "hex": "#FFFFFF", "role": "Clean information sections / surfaces" }
   },
@@ -22,7 +22,7 @@
     "onBrand":      "white"
   },
   "rules": [
-    "No unrelated colours (no purple, orange, green, pink).",
+    "Green is the corporate brand colour (logo green #5BB531); no unrelated colours (no purple, orange, pink).",
     "No gradients as a substitute for visual hierarchy.",
     "Dark and light sections used deliberately; not all-dark, not all-white."
   ],
