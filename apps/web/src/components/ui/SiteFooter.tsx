@@ -1,0 +1,82 @@
+const COLUMNS = [
+  {
+    title: "Company",
+    links: [
+      { label: "The group", href: "/company" },
+      { label: "Leadership", href: "/leadership" },
+      { label: "President's message", href: "/president" },
+      { label: "Quality & ISO 9001:2015", href: "/quality" },
+      { label: "Awards & recognition", href: "/awards" },
+      { label: "Corporate credentials", href: "/credentials" },
+    ],
+  },
+  {
+    title: "Capabilities",
+    links: [
+      { label: "Solutions", href: "/solutions" },
+      { label: "Businesses", href: "/businesses" },
+      { label: "Products", href: "/products" },
+      { label: "How we deliver", href: "/how-we-deliver" },
+      { label: "SCOTIA", href: "/scotia" },
+      { label: "Cloud", href: "/cloud" },
+    ],
+  },
+  {
+    title: "Evidence",
+    links: [
+      { label: "Case studies", href: "/case-studies" },
+      { label: "Client references", href: "/clients" },
+      { label: "Partners", href: "/partners" },
+      { label: "Industries", href: "/industries" },
+      { label: "Smart systems", href: "/smart-systems" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-deep text-white">
+      <div className="container-x py-16">
+        <div className="grid-12 gap-y-10">
+          <div className="col-span-4 md:col-span-8 lg:col-span-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Focus Group Limited" className="h-10 w-auto mb-6 opacity-90" />
+            <p className="t-body-sm text-white/60 max-w-sm">
+              An integrated ICT group with Nigerian roots, bringing specialist
+              technology businesses together to solve complex organisational
+              problems.
+            </p>
+            <p className="t-meta text-white/50 mt-6">
+              Engineering Africa&rsquo;s digital future.
+            </p>
+          </div>
+
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="col-span-2 md:col-span-4 lg:col-span-3">
+              <p className="t-eyebrow text-white/50 mb-4">{col.title}</p>
+              <ul className="flex flex-col gap-3 t-body-sm">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="text-white/80 hover:text-teal transition-colors">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <p className="t-meta text-white/50">
+            © 2026 Focus Group Limited. RC 1511690.
+          </p>
+          <p className="t-meta text-white/50">
+            ISO 9001:2015 quality management system.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
