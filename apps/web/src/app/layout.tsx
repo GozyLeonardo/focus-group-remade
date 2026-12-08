@@ -87,10 +87,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB">
-      <body
-        className={`${instrument.variable} ${ibmPlex.variable} ${interTight.variable} antialiased`}
-      >
+    <html
+      lang="en-GB"
+      className={`${instrument.variable} ${ibmPlex.variable} ${interTight.variable}`}
+    >
+      <body className="antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
