@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Manrope, IBM_Plex_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, IBM_Plex_Sans, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/seo";
 import { Assistant } from "@/components/site/Assistant";
 import { businesses, company } from "@/data/content";
 
-const manrope = Manrope({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -18,9 +18,9 @@ const ibmPlex = IBM_Plex_Sans({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -89,7 +89,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <body
-        className={`${manrope.variable} ${ibmPlex.variable} ${jakarta.variable} antialiased`}
+        className={`${instrument.variable} ${ibmPlex.variable} ${interTight.variable} antialiased`}
       >
         <script
           type="application/ld+json"

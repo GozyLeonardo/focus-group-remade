@@ -17,10 +17,10 @@
   --color-white: #ffffff;
 
   /* --- Typography (fonts wired in layout.tsx via next/font) --- */
-  --font-display: var(--font-manrope);
-  --font-body: var(--font-manrope);
+  --font-display: var(--font-instrument);
+  --font-body: var(--font-inter-tight);
   --font-secondary: var(--font-ibm-plex);
-  --font-tertiary: var(--font-jakarta);
+  --font-tertiary: var(--font-inter-tight);
 
   /* --- Motion --- */
   --ease-primary: cubic-bezier(0.22, 1, 0.36, 1);
@@ -89,52 +89,54 @@ body {
 }
 
 /* ============================================================
-   Typography scale (Manrope primary)
+   Typography scale (Instrument Sans display, Inter Tight body)
    ============================================================ */
 
 .t-display-1 {
   font-family: var(--font-display);
   font-size: clamp(48px, 6vw, 88px);
-  line-height: 0.98;
-  font-weight: 800;
-  letter-spacing: -0.065em;
+  line-height: 0.96;
+  font-weight: 700;
+  letter-spacing: -0.038em;
 }
 .t-display-2 {
   font-family: var(--font-display);
   font-size: clamp(44px, 5.2vw, 72px);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.055em;
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.032em;
 }
 /* Long single words (e.g. "Telecommunications") must never force horizontal
    scroll on narrow viewports. Hyphenate where the language allows, else wrap. */
 .t-display-1,
 .t-display-2,
 .t-h1,
-.t-h2 {
+.t-h2,
+.t-h3 {
   overflow-wrap: anywhere;
   hyphens: auto;
+  text-wrap: balance;
 }
 .t-h1 {
   font-family: var(--font-display);
   font-size: clamp(40px, 4.4vw, 56px);
-  line-height: 1.08;
+  line-height: 1.05;
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.028em;
 }
 .t-h2 {
   font-family: var(--font-display);
   font-size: clamp(34px, 3.4vw, 44px);
-  line-height: 1.12;
+  line-height: 1.1;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.024em;
 }
 .t-h3 {
   font-family: var(--font-display);
   font-size: clamp(27px, 2.6vw, 32px);
-  line-height: 1.2;
+  line-height: 1.18;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .t-h4 {
   font-family: var(--font-display);
