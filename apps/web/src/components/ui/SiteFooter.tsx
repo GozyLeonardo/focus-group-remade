@@ -30,6 +30,7 @@ const COLUMNS = [
       { label: "Industries", href: "/industries" },
       { label: "Smart systems", href: "/smart-systems" },
       { label: "Locations", href: "/locations" },
+      { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],
   },

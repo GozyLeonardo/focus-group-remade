@@ -27,8 +27,8 @@ export function LocationMap({ locations }: { locations: OfficeLocation[] }) {
         pts.forEach((l) => {
           L.circleMarker(l.coords!, {
             radius: 8,
-            color: "#22b5c7",
-            fillColor: l.remote ? "#5a6b8c" : "#22b5c7",
+            color: "#5bb531",
+            fillColor: l.remote ? "#5a6b8c" : "#5bb531",
             fillOpacity: 1,
             weight: 2,
           })
