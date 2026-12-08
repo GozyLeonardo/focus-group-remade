@@ -38,29 +38,35 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-deep text-white">
+    <footer
+      className="text-white"
+      style={{
+        backgroundImage:
+          "linear-gradient(90deg, #0b1830 0%, #0b2a5b 52%, #8e2018 80%, #da251d 100%)",
+      }}
+    >
       <div className="container-x py-16">
         <div className="grid-12 gap-y-10">
           <div className="col-span-4 md:col-span-8 lg:col-span-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="Focus Group Limited" className="h-10 w-auto mb-6 opacity-90" />
-            <p className="t-body-sm text-white/60 max-w-sm">
+            <p className="t-body-sm text-white max-w-sm">
               An integrated ICT group with Nigerian roots, bringing specialist
               technology businesses together to solve complex organisational
               problems.
             </p>
-            <p className="t-meta text-white/50 mt-6">
+            <p className="t-meta text-white/95 mt-6">
               Engineering Africa&rsquo;s digital future.
             </p>
           </div>
 
           {COLUMNS.map((col) => (
             <div key={col.title} className="col-span-2 md:col-span-4 lg:col-span-3">
-              <p className="t-eyebrow text-white/50 mb-4">{col.title}</p>
+              <p className="t-eyebrow text-white/95 mb-4">{col.title}</p>
               <ul className="flex flex-col gap-3 t-body-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="text-white/80 hover:text-teal transition-colors">
+                    <a href={l.href} className="text-white/95 hover:text-white hover:underline underline-offset-4 transition-colors">
                       {l.label}
                     </a>
                   </li>
@@ -70,11 +76,11 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <p className="t-meta text-white/50">
+        <div className="mt-14 pt-6 border-t border-white/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <p className="t-meta text-white/95">
             © 2026 Focus Group Limited. RC 1511690.
           </p>
-          <p className="t-meta text-white/50">
+          <p className="t-meta text-white/95">
             ISO 9001:2015 quality management system.
           </p>
         </div>

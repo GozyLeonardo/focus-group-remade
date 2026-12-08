@@ -7,11 +7,11 @@
 
 @theme {
   /* --- Brand colours (fixed — Master Spec §3) --- */
-  --color-navy: #1e5c3a;       /* primary corporate identity — deep green */
+  --color-navy: #0b2a5b;       /* primary corporate identity */
   --color-teal: #5bb531;       /* actions / connections / interactive — logo green */
-  --color-pale: #d6eec6;       /* secondary emphasis — light green */
+  --color-pale: #9cc9e6;       /* secondary emphasis */
   --color-slate: #5a6b8c;      /* secondary info / muted */
-  --color-deep: #0e2117;       /* cinematic dark sections — near-black green */
+  --color-deep: #0b1830;       /* cinematic dark sections */
   --color-light: #f4f6fa;      /* light background sections */
   --color-divider: #e3e7f0;    /* borders / separators */
   --color-white: #ffffff;
@@ -112,7 +112,7 @@ body {
 .t-display-2,
 .t-h1,
 .t-h2 {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
 }
 .t-h1 {

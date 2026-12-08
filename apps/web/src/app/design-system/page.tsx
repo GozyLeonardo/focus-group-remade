@@ -28,8 +28,8 @@ import {
 } from "@/components/ui/Motion";
 
 const COLOURS = [
-  { name: "Navy", hex: "#1E5C3A", cls: "bg-navy" },
-  { name: "Teal", hex: "#22B5C7", cls: "bg-teal" },
+  { name: "Navy", hex: "#0B2A5B", cls: "bg-navy" },
+  { name: "Green", hex: "#5BB531", cls: "bg-teal" },
   { name: "Pale blue", hex: "#9CC9E6", cls: "bg-pale" },
   { name: "Slate", hex: "#5A6B8C", cls: "bg-slate" },
   { name: "Deep navy", hex: "#0B1830", cls: "bg-deep" },
