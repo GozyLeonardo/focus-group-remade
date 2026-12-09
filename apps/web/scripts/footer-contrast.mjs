@@ -36,6 +36,11 @@ for (const w of [320, 768, 1440]) {
     document.querySelectorAll("header, [role='dialog']").forEach((el) => {
       el.style.visibility = "hidden";
     });
+    document.querySelectorAll("body *").forEach((el) => {
+      if (el.closest("footer")) return;
+      const cs = getComputedStyle(el);
+      if (cs.position === "fixed" || cs.position === "sticky") el.style.visibility = "hidden";
+    });
   });
   await p.waitForTimeout(200);
   await footer.screenshot({ path: `/tmp/footer-${w}.png` });

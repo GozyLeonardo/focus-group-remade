@@ -391,6 +391,9 @@ body {
 /* Nav underline */
 .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;

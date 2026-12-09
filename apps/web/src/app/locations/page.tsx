@@ -67,7 +67,10 @@ export default function LocationsPage() {
                     ))}
                   </p>
                   <div className="mt-auto pt-2">
-                    <a href={`tel:${company.phoneHref.replace("tel:", "")}`} className="t-body-sm font-semibold text-navy hover:text-teal">
+                    <a
+                      href={`tel:${company.phoneHref.replace("tel:", "")}`}
+                      className="inline-flex min-h-[40px] items-center t-body-sm font-semibold text-navy hover:text-teal"
+                    >
                       {company.phoneDisplay}
                     </a>
                   </div>
