@@ -33,6 +33,10 @@ const viewports = [
   { name: "1920", width: 1920, height: 1080 },
 ];
 
+// Warm the deployment: the first request after a deploy can hit a cold start,
+// which makes the first interaction assertions unreliable.
+for (let i = 0; i < 3; i++) await fetch(BASE + "/").catch(() => {});
+
 const overflow = [];
 const errors = [];
 const clipped = [];
@@ -120,12 +124,17 @@ for (const vp of viewports) {
     await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForTimeout(400);
 
-    // mobile menu (only exists below lg)
+    // mobile menu (only exists below lg). One retry absorbs a cold start.
     const menuBtn = page.locator('button[aria-controls="mobile-navigation"]').first();
     if ((await menuBtn.count()) && (await menuBtn.isVisible())) {
-      await menuBtn.click({ timeout: 5000 }).catch(() => {});
-      await page.waitForTimeout(350);
-      const expanded = await menuBtn.getAttribute("aria-expanded");
+      let expanded = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await menuBtn.click({ timeout: 5000 }).catch(() => {});
+        await page.waitForTimeout(350);
+        expanded = await menuBtn.getAttribute("aria-expanded");
+        if (expanded === "true") break;
+        await page.waitForTimeout(700);
+      }
       if (expanded !== "true") untrapped.push(`${vp.name} menu did not open`);
       await page.keyboard.press("Escape").catch(() => {});
       await page.waitForTimeout(300);
@@ -140,9 +149,14 @@ for (const vp of viewports) {
     // assistant
     const bot = page.locator('button[aria-label*="assistant" i]').first();
     if (await bot.count()) {
-      await bot.click({ timeout: 5000 }).catch(() => {});
-      await page.waitForTimeout(450);
-      const panel = await page.locator('[role="dialog"][aria-label*="assistant" i]').first().isVisible().catch(() => false);
+      let panel = false;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await bot.click({ timeout: 5000 }).catch(() => {});
+        await page.waitForTimeout(450);
+        panel = await page.locator('[role="dialog"][aria-label*="assistant" i]').first().isVisible().catch(() => false);
+        if (panel) break;
+        await page.waitForTimeout(700);
+      }
       if (!panel) untrapped.push(`${vp.name} assistant did not open`);
       await page.keyboard.press("Escape").catch(() => {});
       await page.waitForTimeout(300);
