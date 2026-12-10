@@ -12,6 +12,7 @@ export function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const [fallback, setFallback] = useState("");
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -23,12 +24,13 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, category, message, consent }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as { ok?: boolean; error?: string; fallback?: string };
       if (res.ok && data.ok) {
         setStatus("done");
       } else {
         setStatus("error");
         setError(data.error ?? "Something went wrong. Please try again.");
+        setFallback(data.fallback ?? "");
       }
     } catch {
       setStatus("error");
@@ -92,7 +94,17 @@ export function ContactForm() {
       </label>
 
       {status === "error" && (
-        <p className="t-body-sm text-red-700" role="alert">{error}</p>
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3" role="alert">
+          <p className="t-body-sm text-red-800">{error}</p>
+          {fallback && (
+            <a
+              href={fallback}
+              className="mt-2 inline-flex min-h-[40px] items-center t-body-sm font-semibold text-navy underline underline-offset-4 hover:text-teal"
+            >
+              Send this enquiry by email instead
+            </a>
+          )}
+        </div>
       )}
 
       <button

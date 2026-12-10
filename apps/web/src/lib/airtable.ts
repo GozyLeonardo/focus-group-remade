@@ -67,8 +67,26 @@ export async function writeEnquiryToAirtable(f: EnquiryFields): Promise<void> {
     ],
   };
 
-  const { status } = await postJson(token, `/v0/${base}/${table}`, JSON.stringify(record), 15000);
-  if (status !== 200) {
-    throw new Error(`Airtable write failed (${status}).`);
+  const body = JSON.stringify(record);
+  const path = `/v0/${base}/${table}`;
+
+  // Retry transient failures (network, timeout, 429, 5xx) with backoff so a
+  // brief Airtable wobble does not surface to the visitor as a failed enquiry.
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const { status } = await postJson(token, path, body, 12000);
+      if (status === 200) return;
+      if (status !== 429 && status < 500) {
+        throw new Error(`Airtable rejected the record (${status}).`);
+      }
+      lastError = new Error(`Airtable unavailable (${status}).`);
+    } catch (err) {
+      lastError = err;
+    }
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 300 * Math.pow(3, attempt)));
+    }
   }
+  throw lastError instanceof Error ? lastError : new Error("Airtable write failed.");
 }

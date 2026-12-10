@@ -39,7 +39,19 @@ export async function POST(req: NextRequest) {
     await writeEnquiryToAirtable({ name, email, category, message, consent });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Submission failed.";
-    return NextResponse.json({ error: `We could not save your enquiry right now. ${msg}` }, { status: 503 });
+    // The write is not durable yet (no queue store), so never fail silently:
+    // return a fallback that carries the visitor's own words into an email.
+    console.error("[enquiry] Airtable write failed after retries:", err);
+    const subject = `Website enquiry — ${category}`;
+    const bodyText = `Name: ${name}\nEmail: ${email}\nType: ${category}\n\n${message}`;
+    const fallback = `mailto:info@focusgroupng.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    return NextResponse.json(
+      {
+        error:
+          "We could not submit your enquiry automatically. Nothing has been sent yet — use the email link below and your message will be kept.",
+        fallback,
+      },
+      { status: 503 },
+    );
   }
 }

@@ -19,9 +19,29 @@ export function LocationMap({ locations }: { locations: OfficeLocation[] }) {
         if (cancelled || !containerRef.current) return;
 
         map = L.map(containerRef.current, { scrollWheelZoom: false });
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+
+        const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        }).addTo(map);
+        });
+
+        // Satellite imagery gives the "planned map includes satellite" requirement
+        // without an API key. Esri requires attribution; no key or card needed.
+        const satellite = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution:
+              "Imagery &copy; Esri, Maxar, Earthstar Geographics and the GIS User Community",
+          },
+        );
+
+        streets.addTo(map);
+        L.control
+          .layers(
+            { "Street map": streets, Satellite: satellite },
+            {},
+            { position: "topright", collapsed: false },
+          )
+          .addTo(map);
 
         const pts = locations.filter((l) => l.coords);
         pts.forEach((l) => {

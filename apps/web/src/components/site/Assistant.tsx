@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bot, X, Send, Sparkles } from "lucide-react";
+import { Bot, X, Send, Sparkles, Maximize2, Minimize2 } from "lucide-react";
 
 type Msg = { role: "user" | "model"; text: string };
 
@@ -9,8 +9,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Assistant() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [captured, setCaptured] = useState(false);
   const [captureError, setCaptureError] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -47,6 +49,10 @@ export function Assistant() {
     }
     if (!EMAIL_RE.test(e)) {
       setCaptureError("Please enter a valid email address.");
+      return;
+    }
+    if (!consent) {
+      setCaptureError("Please confirm you agree to us using your details to respond.");
       return;
     }
     setCaptureError("");
@@ -97,28 +103,51 @@ export function Assistant() {
     <>
       {open && (
         <div
-          className="fixed bottom-24 right-4 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-divider bg-white shadow-2xl"
+          className={`fixed z-50 flex flex-col overflow-hidden border border-divider bg-white shadow-2xl ${
+            expanded
+              ? "inset-0 h-full w-full rounded-none"
+              : "bottom-24 right-4 w-[calc(100vw-2rem)] max-w-sm rounded-2xl"
+          }`}
           role="dialog"
           aria-label="Focus Group assistant"
+          aria-modal={expanded || undefined}
         >
           <div className="flex items-center justify-between bg-deep px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <Sparkles size={16} strokeWidth={1.7} aria-hidden="true" />
               <span className="t-body-sm font-semibold">Focus Group assistant</span>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close assistant"
-              className="rounded-md p-1 text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-            >
-              <X size={18} strokeWidth={1.7} aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-label={expanded ? "Restore assistant window" : "Expand assistant to full screen"}
+                aria-pressed={expanded}
+                className="rounded-md p-1.5 text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              >
+                {expanded ? (
+                  <Minimize2 size={17} strokeWidth={1.7} aria-hidden="true" />
+                ) : (
+                  <Maximize2 size={17} strokeWidth={1.7} aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close assistant"
+                className="rounded-md p-1.5 text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              >
+                <X size={18} strokeWidth={1.7} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           {captured ? (
             <>
-              <div ref={scrollRef} className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto p-4">
+              <div
+                ref={scrollRef}
+                className={`flex flex-col gap-3 overflow-y-auto p-4 ${expanded ? "flex-1" : "max-h-[60vh]"}`}
+              >
                 {messages.map((m, i) => (
                   <div
                     key={i}
@@ -194,6 +223,19 @@ export function Assistant() {
                 />
               </div>
               {captureError && <p className="t-body-sm text-red-700" role="alert">{captureError}</p>}
+              <label className="flex items-start gap-2 t-meta text-slate">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-teal"
+                  aria-describedby="as-consent-note"
+                />
+                <span>
+                  I agree to Focus Group using my name and email to respond to this
+                  conversation.
+                </span>
+              </label>
               <button
                 type="button"
                 onClick={startConversation}
@@ -201,8 +243,13 @@ export function Assistant() {
               >
                 Start conversation
               </button>
-              <p className="t-meta text-slate">
-                We use your name to personalise the chat and your email only if we need to follow up.
+              <p id="as-consent-note" className="t-meta text-slate">
+                Your details are used only to personalise this chat and, if you ask us to,
+                to follow up. They are not used for marketing. See our{" "}
+                <a href="/contact" className="underline underline-offset-2 hover:text-navy">
+                  contact page
+                </a>{" "}
+                for how to ask us to delete them.
               </p>
             </div>
           )}
