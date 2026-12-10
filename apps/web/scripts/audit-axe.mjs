@@ -1,7 +1,9 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { edgeLaunchArgs } from "./edge.mjs";
 
 const BASE = process.env.BASE_URL ?? "https://focus-group-remade.vercel.app";
+const args = await edgeLaunchArgs(new URL(BASE).hostname);
 
 const routes = [
   "/", "/company", "/leadership", "/case-studies", "/contact",
@@ -14,14 +16,23 @@ const viewports = [
   { name: "desktop", width: 1440, height: 900 },
 ];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args });
 const summary = new Map();
 
 for (const vp of viewports) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await ctx.newPage();
   for (const route of routes) {
-    await page.goto(BASE + route, { waitUntil: "networkidle", timeout: 60000 });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 45000 });
+        break;
+      } catch {
+        if (attempt === 1) throw new Error(`could not load ${route}`);
+        await page.waitForTimeout(1500);
+      }
+    }
+    await page.waitForTimeout(900);
     const res = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
       .analyze();

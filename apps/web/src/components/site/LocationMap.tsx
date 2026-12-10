@@ -82,5 +82,12 @@ export function LocationMap({ locations }: { locations: OfficeLocation[] }) {
     );
   }
 
-  return <div ref={containerRef} className="z-0 h-[420px] w-full rounded-[14px] border border-divider" aria-label="Map of Focus Group office locations" />;
+  return (
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label="Map of Focus Group office locations"
+      className="z-0 h-[420px] w-full rounded-[14px] border border-divider"
+    />
+  );
 }
