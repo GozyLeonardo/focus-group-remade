@@ -8,7 +8,8 @@
 @theme {
   /* --- Brand colours (fixed — Master Spec §3) --- */
   --color-navy: #0b2a5b;       /* primary corporate identity */
-  --color-teal: #5bb531;       /* actions / connections / interactive — logo green */
+  --color-teal: #3f7d22;       /* actions / connections / interactive — AA-safe logo green */
+  --color-brand-green: #5bb531; /* pure logo green, decoration only (never behind text) */
   --color-pale: #9cc9e6;       /* secondary emphasis */
   --color-slate: #5a6b8c;      /* secondary info / muted */
   --color-deep: #0b1830;       /* cinematic dark sections */
