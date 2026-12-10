@@ -1,0 +1,22 @@
+import { chromium } from "playwright";
+import { edgeLaunchArgs } from "./edge.mjs";
+
+const BASE = "https://focus-group-remade.vercel.app";
+const args = await edgeLaunchArgs(new URL(BASE).hostname);
+const b = await chromium.launch({ args });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+const p = await ctx.newPage();
+const errs = [];
+p.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 200)); });
+p.on("pageerror", (e) => errs.push("PAGEERROR " + e.message.slice(0, 200)));
+await p.goto(BASE + "/", { waitUntil: "load", timeout: 45000 });
+await p.waitForTimeout(2500);
+const btns = await p.locator("button").evaluateAll((els) => els.map((e) => ({ label: e.getAttribute("aria-label"), text: e.textContent?.trim().slice(0, 20) })));
+console.log("buttons:", JSON.stringify(btns));
+const launcher = p.locator('button[aria-label*="assistant" i]').first();
+console.log("launcher count:", await launcher.count(), "visible:", await launcher.isVisible().catch(() => false));
+await launcher.click({ force: true }).catch((e) => console.log("click err", e.message.slice(0, 80)));
+await p.waitForTimeout(1200);
+console.log("dialog:", await p.locator('[role="dialog"]').count(), "as-name:", await p.locator("#as-name").count());
+console.log("errors:", JSON.stringify(errs.slice(0, 5)));
+await b.close();

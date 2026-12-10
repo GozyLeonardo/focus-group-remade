@@ -1,6 +1,8 @@
 import { chromium } from "playwright";
+import { edgeLaunchArgs } from "./edge.mjs";
 
 const BASE = process.env.BASE_URL ?? "https://focus-group-remade.vercel.app";
+const launchArgs = await edgeLaunchArgs(new URL(BASE).hostname);
 
 const routes = [
   "/", "/company", "/leadership", "/president", "/case-studies", "/clients",
@@ -44,7 +46,7 @@ const tinyTargets = [];
 const brokenImages = [];
 const untrapped = [];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: launchArgs });
 
 for (const vp of viewports) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
