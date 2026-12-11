@@ -3,6 +3,7 @@ import { Instrument_Sans, IBM_Plex_Sans, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/seo";
 import { Assistant } from "@/components/site/Assistant";
+import { Preloader } from "@/components/ui/Preloader";
 import { businesses, company } from "@/data/content";
 
 const instrument = Instrument_Sans({
@@ -98,6 +99,7 @@ export default function RootLayout({
         />
         {children}
         <Assistant />
+        <Preloader />
       </body>
     </html>
   );
