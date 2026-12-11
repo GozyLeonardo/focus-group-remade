@@ -64,6 +64,7 @@ export const company = {
   phoneDisplay: "+234 708 257 9935",
   phoneHref: "tel:+2347082579935",
   email: "info@focusgroupng.com",
+  recruitmentEmail: "recruitment@focusgroupng.com",
   website: "https://www.focusgroupng.net",
   offices: [
     { city: "Lagos", role: "Head office", lines: ["Block 75 Plot 15, Ichie Mike Ejezie", "Off Fola Osibo, Lekki Phase 1, Lagos"] },

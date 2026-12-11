@@ -45,7 +45,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
   const role = vacancies.find((v) => v.slug === slug);
   if (!role) notFound();
 
-  const applyHref = `mailto:${company.email}?subject=${encodeURIComponent(`Application — ${role.title}`)}`;
+  const applyHref = `mailto:${company.recruitmentEmail}?subject=${encodeURIComponent(`Application — ${role.title}`)}`;
   const facts = [
     { label: "Business", value: role.unit },
     ...(role.department ? [{ label: "Department", value: role.department }] : []),
@@ -175,7 +175,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
                 className="inline-flex min-h-[48px] items-center gap-3 rounded-lg bg-brand-green px-6 py-3 font-semibold text-deep transition-opacity hover:opacity-90"
               >
                 <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
-                {company.email}
+                {company.recruitmentEmail}
               </a>
             </div>
           </div>
