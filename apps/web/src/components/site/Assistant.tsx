@@ -153,7 +153,7 @@ export function Assistant() {
                     key={i}
                     className={`w-fit max-w-[85%] rounded-xl px-3 py-2 t-body-sm ${
                       m.role === "user"
-                        ? "self-end rounded-tr-sm bg-teal text-white"
+                        ? "self-end rounded-tr-sm bg-teal text-deep"
                         : "self-start rounded-tl-sm bg-light text-slate"
                     }`}
                   >
@@ -193,7 +193,7 @@ export function Assistant() {
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label="Send message"
-                  className="rounded-lg bg-teal p-2 text-white transition-colors hover:bg-teal/90 disabled:opacity-40"
+                  className="rounded-lg bg-teal p-2 text-deep transition-colors hover:bg-teal/90 disabled:opacity-40"
                 >
                   <Send size={16} strokeWidth={1.7} aria-hidden="true" />
                 </button>
@@ -239,7 +239,7 @@ export function Assistant() {
               <button
                 type="button"
                 onClick={startConversation}
-                className="mt-1 w-full rounded-lg bg-teal px-4 py-2.5 t-body-sm font-semibold text-white transition-colors hover:bg-teal/90"
+                className="mt-1 w-full rounded-lg bg-teal px-4 py-2.5 t-body-sm font-semibold text-deep transition-colors hover:bg-teal/90"
               >
                 Start conversation
               </button>
@@ -267,7 +267,7 @@ export function Assistant() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close assistant" : "Open assistant"}
         aria-expanded={open}
-        className="fixed bottom-6 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal via-teal to-brand-green text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+        className="fixed bottom-6 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-teal text-deep shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
       >
         {open ? (
           <X size={22} strokeWidth={1.7} aria-hidden="true" />

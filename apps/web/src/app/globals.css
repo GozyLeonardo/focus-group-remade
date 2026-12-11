@@ -8,8 +8,8 @@
 @theme {
   /* --- Brand colours (fixed — Master Spec §3) --- */
   --color-navy: #0b2a5b;       /* primary corporate identity */
-  --color-teal: #3f7d22;       /* GREEN INK — logo green darkened to pass AA (5.0:1) for text/buttons on light */
-  --color-brand-green: #5bb531; /* LOGO GREEN, exact — every decorative green: shapes, dots, rules, bars */
+  --color-teal: #5bb531;       /* THE green — one value site-wide, exact logo green */
+  --color-brand-green: #5bb531; /* same green, kept as an alias for decorative use */
   --color-pale: #9cc9e6;       /* secondary emphasis */
   --color-slate: #5a6b8c;      /* secondary info / muted */
   --color-deep: #0b1830;       /* cinematic dark sections */

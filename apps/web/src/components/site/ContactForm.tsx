@@ -110,7 +110,7 @@ export function ContactForm({ initialCategory = "General" }: { initialCategory?:
       <button
         type="submit"
         disabled={status === "busy"}
-        className="w-fit rounded-lg bg-teal px-6 py-2.5 t-body-sm font-semibold text-white transition-colors hover:bg-teal/90 disabled:opacity-50"
+        className="w-fit rounded-lg bg-teal px-6 py-2.5 t-body-sm font-semibold text-deep transition-colors hover:bg-teal/90 disabled:opacity-50"
       >
         {status === "busy" ? "Sending…" : "Submit enquiry"}
       </button>
