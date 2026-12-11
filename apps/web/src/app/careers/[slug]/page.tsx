@@ -8,6 +8,8 @@ import { Section, SiteContainer } from "@/components/ui/Layout";
 import { StandardCard } from "@/components/ui/Cards";
 import { vacancies, vacancySlugs, academy } from "@/data/careers";
 import { company } from "@/data/content";
+import { screeningFor } from "@/data/screening";
+import { RecruitmentFlow } from "@/components/site/RecruitmentFlow";
 import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -46,6 +48,16 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
   if (!role) notFound();
 
   const applyHref = `mailto:${company.recruitmentEmail}?subject=${encodeURIComponent(`Application — ${role.title}`)}`;
+  const cfg = screeningFor(role.slug);
+  const fallbackConfig = cfg
+    ? {
+        degreeRequired: cfg.degreeRequired,
+        degreeLabel: cfg.degreeLabel,
+        minExperienceYears: cfg.minExperienceYears,
+        location: cfg.location,
+        extra: cfg.extra.map(({ id, label }) => ({ id, label })),
+      }
+    : { degreeRequired: false, degreeLabel: "", minExperienceYears: 0, location: null, extra: [] };
   const facts = [
     { label: "Business", value: role.unit },
     ...(role.department ? [{ label: "Department", value: role.department }] : []),
@@ -160,23 +172,33 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
         </Section>
       )}
 
-      <Section pad="medium" tone="dark">
+      <Section pad="medium">
         <SiteContainer>
-          <div className="grid-12 gap-y-8 items-center">
+          <div className="grid-12 gap-y-8 items-start">
             <div className="col-span-4 md:col-span-8 lg:col-span-7">
-              <h2 className="t-h3 text-white">How to apply</h2>
-              <p className="t-body text-white/70 mt-4 max-w-2xl">
-                {role.offers ? academy.application : "Submit your updated CV, stating the role you are applying for."}
+              <h2 className="t-h3 text-navy">Apply</h2>
+              <p className="t-body text-slate mt-4">
+                Start with a short eligibility check. If you meet the mandatory requirements,
+                you will move straight on to the full application.
               </p>
+              <div className="mt-8">
+                <RecruitmentFlow slug={role.slug} vacancyTitle={role.title} fallback={fallbackConfig} />
+              </div>
             </div>
-            <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:justify-self-end">
-              <a
-                href={applyHref}
-                className="inline-flex max-w-full items-center gap-3 rounded-lg bg-brand-green px-6 py-3 text-left font-semibold text-deep transition-opacity hover:opacity-90"
-              >
-                <Mail size={18} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
-                <span className="break-all">{company.recruitmentEmail}</span>
-              </a>
+            <div className="col-span-4 md:col-span-8 lg:col-span-5">
+              <div className="rounded-[14px] border border-divider bg-light p-6">
+                <h3 className="t-h5 text-navy">Prefer to apply by email?</h3>
+                <p className="t-body-sm text-slate mt-2">
+                  {role.offers ? academy.application : "Send your CV, stating the role you are applying for, to:"}
+                </p>
+                <a
+                  href={applyHref}
+                  className="mt-4 inline-flex items-center gap-2 break-all t-body-sm font-semibold text-navy hover:text-teal"
+                >
+                  <Mail size={16} className="shrink-0" aria-hidden="true" />
+                  {company.recruitmentEmail}
+                </a>
+              </div>
             </div>
           </div>
         </SiteContainer>
