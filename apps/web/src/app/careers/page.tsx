@@ -146,10 +146,10 @@ export default function CareersPage() {
             <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:justify-self-end">
               <a
                 href={applyHref}
-                className="inline-flex min-h-[48px] items-center gap-3 rounded-lg bg-brand-green px-6 py-3 font-semibold text-deep transition-opacity hover:opacity-90"
+                className="inline-flex max-w-full items-center gap-3 rounded-lg bg-brand-green px-6 py-3 text-left font-semibold text-deep transition-opacity hover:opacity-90"
               >
-                <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
-                {company.recruitmentEmail}
+                <Mail size={18} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                <span className="break-all">{company.recruitmentEmail}</span>
               </a>
             </div>
           </div>
