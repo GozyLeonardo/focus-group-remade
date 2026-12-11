@@ -389,6 +389,20 @@ body {
   animation: img-reveal 700ms var(--ease-primary) forwards;
 }
 
+/* Hero entrance (staggered rise + scale, runs on mount above the fold) */
+@keyframes hero-scale {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-enter > * {
+  opacity: 0;
+  animation: hero-scale 720ms var(--ease-primary) forwards;
+}
+.hero-enter > *:nth-child(1) { animation-delay: 60ms; }
+.hero-enter > *:nth-child(2) { animation-delay: 160ms; }
+.hero-enter > *:nth-child(3) { animation-delay: 270ms; }
+.hero-enter > *:nth-child(4) { animation-delay: 380ms; }
+
 /* Nav underline */
 .nav-link {
   position: relative;
@@ -434,7 +448,8 @@ body {
   }
   .reveal,
   .reveal-item,
-  .reveal-img {
+  .reveal-img,
+  .hero-enter > * {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;

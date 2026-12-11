@@ -6,7 +6,7 @@ import { Section, SiteContainer } from "@/components/ui/Layout";
 import { SectionHeader, Eyebrow, DisplayHeading } from "@/components/ui/Typography";
 import { StandardCard } from "@/components/ui/Cards";
 import { PrimaryButton, TextLink } from "@/components/ui/Buttons";
-import { RevealOnScroll, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
+import { StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import { Marquee } from "@/components/site/Marquee";
 import { company, proof, pillars, businesses, industries } from "@/data/content";
 import { caseStudies, partners, certification, awards } from "@/data/credibility";
@@ -31,7 +31,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative bg-deep text-white">
         <div className="container-x flex min-h-[88vh] flex-col justify-center py-24">
-          <RevealOnScroll className="flex max-w-3xl flex-col gap-7">
+          <div className="hero-enter flex max-w-3xl flex-col gap-7">
             <Eyebrow tone="white">Focus Group Limited · Est. {company.founded}</Eyebrow>
             <DisplayHeading level="display-1" className="text-white">
               We own the problem.
@@ -47,7 +47,7 @@ export default function Home() {
                 <span>Explore capabilities</span>
               </Link>
             </div>
-          </RevealOnScroll>
+          </div>
 
           <div className="mt-16 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
             {proof.map((p) => (

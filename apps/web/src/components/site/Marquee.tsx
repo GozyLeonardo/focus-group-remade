@@ -13,7 +13,7 @@ export function Marquee() {
             className="flex items-center gap-9 text-[11px] font-bold uppercase tracking-[.2em] text-slate-600"
           >
             {n}
-            <span className="text-emerald-500">◆</span>
+            <span className="text-teal">◆</span>
           </span>
         ))}
       </div>
