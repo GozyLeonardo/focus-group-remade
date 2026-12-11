@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Company", href: "/company" },
   { label: "Careers", href: "/careers" },
+  { label: "FAQs", href: "/faq" },
+  { label: "Client Support", href: "/client-support" },
 ];
 
 const MOBILE_EXTRA = [

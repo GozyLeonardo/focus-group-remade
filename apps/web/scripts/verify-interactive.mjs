@@ -9,6 +9,7 @@ const routes = [
   "/partners", "/quality", "/awards", "/credentials", "/contact", "/how-we-deliver",
   "/scotia", "/cloud", "/smart-systems", "/bespoke", "/solutions", "/businesses",
   "/products", "/industries", "/locations", "/careers", "/roadmap",
+  "/faq", "/client-support", "/staff",
   "/solutions/managed-services", "/solutions/infrastructure", "/solutions/software",
   "/solutions/security", "/solutions/automation", "/solutions/bespoke",
   "/solutions/artificial-intelligence",

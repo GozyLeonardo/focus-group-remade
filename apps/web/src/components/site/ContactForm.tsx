@@ -4,10 +4,10 @@ import { useState } from "react";
 
 const CATEGORIES = ["General", "Project", "Partnership", "Support", "Product"];
 
-export function ContactForm() {
+export function ContactForm({ initialCategory = "General" }: { initialCategory?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [category, setCategory] = useState("General");
+  const [category, setCategory] = useState(initialCategory);
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");

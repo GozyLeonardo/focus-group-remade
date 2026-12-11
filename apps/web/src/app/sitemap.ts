@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bespoke", priority: 0.6, freq: "monthly" },
     { path: "/locations", priority: 0.6, freq: "monthly" },
     { path: "/careers", priority: 0.6, freq: "monthly" },
+    { path: "/faq", priority: 0.6, freq: "monthly" },
+    { path: "/client-support", priority: 0.6, freq: "monthly" },
     { path: "/contact", priority: 0.8, freq: "yearly" },
   ];
 
