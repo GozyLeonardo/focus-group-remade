@@ -484,6 +484,7 @@ body {
   justify-content: center;
   gap: 18px;
   background: var(--color-deep);
+  pointer-events: none;
   transition: opacity 0.7s ease, visibility 0.7s ease;
 }
 

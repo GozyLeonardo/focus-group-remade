@@ -9,6 +9,7 @@ const routes = [
   "/", "/company", "/leadership", "/case-studies", "/contact",
   "/solutions", "/products/hrworkplace", "/industries", "/locations",
   "/careers", "/quality", "/partners",
+  "/careers/network-engineer", "/careers/quality-manager",
   "/faq", "/client-support",
 ];
 
