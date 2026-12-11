@@ -12,7 +12,7 @@ const routes = [
   "/careers/graduate-trainee-rms", "/careers/graduate-trainee-network-engineering",
   "/careers/network-engineer", "/careers/quality-manager",
   "/careers/sales-executive-quira", "/careers/sales-executive-workplacepay",
-  "/faq", "/client-support", "/staff",
+  "/faq", "/client-support", "/staff", "/privacy", "/admin",
   "/solutions/managed-services", "/solutions/infrastructure", "/solutions/software",
   "/solutions/security", "/solutions/automation", "/solutions/bespoke",
   "/solutions/artificial-intelligence",

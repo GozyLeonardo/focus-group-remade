@@ -193,7 +193,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
                 </p>
                 <a
                   href={applyHref}
-                  className="mt-4 inline-flex items-center gap-2 break-all t-body-sm font-semibold text-navy hover:text-teal"
+                  className="mt-4 inline-flex min-h-[40px] items-center gap-2 break-all t-body-sm font-semibold text-navy hover:text-teal"
                 >
                   <Mail size={16} className="shrink-0" aria-hidden="true" />
                   {company.recruitmentEmail}
