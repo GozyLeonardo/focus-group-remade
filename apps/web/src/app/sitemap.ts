@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { businesses, industries, pillars, products } from "@/data/content";
 import { caseStudies } from "@/data/credibility";
+import { vacancySlugs } from "@/data/careers";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -45,5 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => ({ url: `${SITE_URL}/products/${p.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...industries.map((i) => ({ url: `${SITE_URL}/industries/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...caseStudies.map((c) => ({ url: `${SITE_URL}/case-studies/${c.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...vacancySlugs.map((slug) => ({ url: `${SITE_URL}/careers/${slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }
