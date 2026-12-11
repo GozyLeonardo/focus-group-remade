@@ -8,8 +8,8 @@
 @theme {
   /* --- Brand colours (fixed — Master Spec §3) --- */
   --color-navy: #0b2a5b;       /* primary corporate identity */
-  --color-teal: #3f7d22;       /* actions / connections / interactive — AA-safe logo green */
-  --color-brand-green: #5bb531; /* pure logo green, decoration only (never behind text) */
+  --color-teal: #3f7d22;       /* GREEN INK — logo green darkened to pass AA (5.0:1) for text/buttons on light */
+  --color-brand-green: #5bb531; /* LOGO GREEN, exact — every decorative green: shapes, dots, rules, bars */
   --color-pale: #9cc9e6;       /* secondary emphasis */
   --color-slate: #5a6b8c;      /* secondary info / muted */
   --color-deep: #0b1830;       /* cinematic dark sections */
@@ -402,6 +402,7 @@ body {
 .hero-enter > *:nth-child(2) { animation-delay: 160ms; }
 .hero-enter > *:nth-child(3) { animation-delay: 270ms; }
 .hero-enter > *:nth-child(4) { animation-delay: 380ms; }
+.hero-enter > *:nth-child(5) { animation-delay: 470ms; }
 
 /* Nav underline */
 .nav-link {

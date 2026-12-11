@@ -49,7 +49,7 @@ export function SiteFooter() {
         // 4.5:1 across the whole footer; the pure logo green #5bb531 is kept
         // as the hairline and as the site accent.
         backgroundImage:
-          "radial-gradient(135% 145% at 8% 100%, #2f6b1e 0%, #26541c 16%, #1b3a22 30%, #29166e 52%, #1a1140 68%, #8e2018 86%, #da251d 100%)",
+          "radial-gradient(135% 145% at 8% 100%, #3f7d22 0%, #2a5c1a 16%, #1b3a22 30%, #29166e 52%, #1a1140 68%, #8e2018 86%, #da251d 100%)",
         borderTop: "2px solid #5bb531",
       }}
     >

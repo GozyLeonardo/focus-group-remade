@@ -36,6 +36,7 @@ export default function Home() {
             <DisplayHeading level="display-1" className="text-white">
               We own the problem.
             </DisplayHeading>
+            <span className="h-[3px] w-16 rounded-full bg-brand-green" aria-hidden="true" />
             <p className="t-body-lg text-white/70 max-w-2xl">
               An integrated Nigerian ICT group. Infrastructure, connectivity, software,
               automation and smart systems — delivered by five specialist businesses as one

@@ -29,7 +29,7 @@ import {
 
 const COLOURS = [
   { name: "Navy", hex: "#0B2A5B", cls: "bg-navy" },
-  { name: "Green", hex: "#5BB531", cls: "bg-teal" },
+  { name: "Green", hex: "#5BB531", cls: "bg-brand-green" },
   { name: "Pale blue", hex: "#9CC9E6", cls: "bg-pale" },
   { name: "Slate", hex: "#5A6B8C", cls: "bg-slate" },
   { name: "Deep navy", hex: "#0B1830", cls: "bg-deep" },
