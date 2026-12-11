@@ -9,6 +9,7 @@ const routes = [
   "/", "/company", "/leadership", "/case-studies", "/contact",
   "/solutions", "/products/hrworkplace", "/industries", "/locations",
   "/careers", "/quality", "/partners",
+  "/faq", "/client-support",
 ];
 
 const viewports = [
