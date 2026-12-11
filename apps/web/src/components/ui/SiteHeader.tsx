@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { PrimaryButton } from "./Buttons";
 
 const NAV_ITEMS = [
@@ -80,8 +80,8 @@ export function SiteHeader() {
           {/* Desktop nav (centered) */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center mx-auto"
-            style={{ gap: "22px" }}
+            className="hidden xl:flex items-center mx-auto"
+            style={{ gap: "20px" }}
           >
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} className="nav-link">
@@ -91,7 +91,7 @@ export function SiteHeader() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden lg:block shrink-0">
+          <div className="hidden xl:block shrink-0">
             <PrimaryButton href="/contact">Enquire now</PrimaryButton>
           </div>
 
@@ -99,7 +99,7 @@ export function SiteHeader() {
           <button
             ref={toggleRef}
             type="button"
-            className="lg:hidden flex items-center justify-center h-11 w-11 -mr-2 text-navy"
+            className="xl:hidden flex items-center justify-center h-11 w-11 -mr-2 text-navy"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-controls="mobile-navigation"
@@ -154,7 +154,7 @@ function MobileNavigation({
           last.focus();
         }
       }}
-      className={`fixed inset-0 z-40 bg-white lg:hidden overflow-y-auto overscroll-contain transition-opacity ${
+      className={`fixed inset-0 z-40 bg-white xl:hidden overflow-y-auto overscroll-contain transition-opacity ${
         open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       }`}
       style={{ transitionDuration: "200ms" }}
@@ -162,7 +162,7 @@ function MobileNavigation({
       <nav
         ref={navRef}
         aria-label="Mobile"
-        className="container-x pt-[96px] pb-10 flex flex-col gap-1"
+        className="container-x pt-[132px] pb-12 flex flex-col"
       >
         {[...NAV_ITEMS, ...MOBILE_EXTRA].map((item, i) => (
           <a
@@ -170,10 +170,15 @@ function MobileNavigation({
             ref={i === 0 ? firstLinkRef : undefined}
             href={item.href}
             onClick={onClose}
-            className="flex items-center justify-between py-4 text-navy t-h4 font-semibold border-b border-divider"
+            className="group flex items-center justify-between gap-4 py-[14px] border-b border-divider font-display text-[19px] font-medium leading-tight tracking-[-0.012em] text-navy transition-colors hover:text-teal"
           >
             {item.label}
-            <span className="text-teal text-xl leading-none">›</span>
+            <ArrowUpRight
+              size={17}
+              strokeWidth={1.5}
+              className="shrink-0 self-center text-slate transition-colors group-hover:text-teal"
+              aria-hidden="true"
+            />
           </a>
         ))}
         <div className="mt-8">
